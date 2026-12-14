@@ -9,7 +9,7 @@
  * 1. If in browser and running on localhost / 127.0.0.1, use window.location.origin (e.g. http://localhost:5173).
  * 2. If VITE_APP_URL environment variable is defined, use that.
  * 3. Fallback to browser window.location.origin.
- * 4. Production fallback: "https://rent-flow-pied.vercel.app".
+ * 4. Production fallback: "https://www.rentfloww.online".
  */
 export function getAppBaseUrl(): string {
   if (typeof window !== "undefined") {
@@ -33,7 +33,7 @@ export function getAppBaseUrl(): string {
     return window.location.origin.replace(/\/+$/, "");
   }
 
-  return "https://rent-flow-pied.vercel.app";
+  return "https://www.rentfloww.online";
 }
 
 /**
@@ -41,9 +41,9 @@ export function getAppBaseUrl(): string {
  * Guarantees no duplicate hashes or double slashes.
  *
  * Examples:
- * - Production: getAuthRedirectUrl("/auth/callback") -> "https://rent-flow-pied.vercel.app/#/auth/callback"
+ * - Production: getAuthRedirectUrl("/auth/callback") -> "https://www.rentfloww.online/#/auth/callback"
  * - Development: getAuthRedirectUrl("/auth/callback") -> "http://localhost:5173/#/auth/callback"
- * - Password Reset: getAuthRedirectUrl("/reset-password") -> "https://rent-flow-pied.vercel.app/#/reset-password"
+ * - Password Reset: getAuthRedirectUrl("/reset-password") -> "https://www.rentfloww.online/#/reset-password"
  */
 export function getAuthRedirectUrl(path: string = "/auth/callback"): string {
   const base = getAppBaseUrl();
